@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -6,7 +5,7 @@ import { AppShell } from "@/components/layout/shell";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ShoppingBag, Ticket, Gift, Award, Info } from "lucide-react";
+import { ShoppingBag, Ticket, Gift, Award, Info, Sparkles, ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -14,35 +13,57 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 const rewards = [
   {
     id: 1,
+    title: "Zudio Shopping Voucher",
+    description: "Get ₹500 off on your next fashion haul. Valid on all Zudio outlets.",
+    cost: 5000,
+    type: "Fashion Voucher",
+    image: "https://picsum.photos/seed/zudio/600/400",
+    hint: "fashion clothing",
+  },
+  {
+    id: 2,
+    title: "Zara 'Join Life' Coupon",
+    description: "Exclusive discount for the sustainable Join Life collection at Zara.",
+    cost: 4000,
+    type: "Conscious Fashion",
+    image: "https://picsum.photos/seed/zara/600/400",
+    hint: "sustainable clothing",
+  },
+  {
+    id: 3,
+    title: "H&M Conscious Voucher",
+    description: "₹300 discount code for H&M's eco-friendly Conscious Choice line.",
+    cost: 3000,
+    type: "Eco-Friendly",
+    image: "https://picsum.photos/seed/hm/600/400",
+    hint: "eco clothing",
+  },
+  {
+    id: 4,
+    title: "Stainless Water Bottle",
+    description: "Double-walled insulation to keep your drinks cold all day. Ditch plastic!",
+    cost: 2500,
+    type: "Physical Product",
+    image: PlaceHolderImages.find(img => img.id === 'reward-bottle')?.imageUrl || "https://picsum.photos/seed/bottle/400/300",
+    hint: "water bottle",
+  },
+  {
+    id: 5,
     title: "Eco-Friendly Tote Bag",
     description: "Durable organic cotton tote with custom EcoQuest design.",
     cost: 1500,
     type: "Physical Product",
     image: PlaceHolderImages.find(img => img.id === 'reward-tote')?.imageUrl || "https://picsum.photos/seed/tote/400/300",
+    hint: "tote bag",
   },
   {
-    id: 2,
+    id: 6,
     title: "$10 Coffee Card",
     description: "Valid at campus coffee shops. Go reusable for extra points!",
     cost: 1000,
     type: "Gift Card",
     image: PlaceHolderImages.find(img => img.id === 'reward-giftcard')?.imageUrl || "https://picsum.photos/seed/gift/400/300",
-  },
-  {
-    id: 3,
-    title: "Stainless Water Bottle",
-    description: "Double-walled insulation to keep your drinks cold all day.",
-    cost: 2500,
-    type: "Physical Product",
-    image: PlaceHolderImages.find(img => img.id === 'reward-bottle')?.imageUrl || "https://picsum.photos/seed/bottle/400/300",
-  },
-  {
-    id: 4,
-    title: "Digital 'Earth Keeper' Badge",
-    description: "Exclusive profile badge and Discord rank for top performers.",
-    cost: 500,
-    type: "Digital Reward",
-    image: "https://picsum.photos/seed/badge/400/300",
+    hint: "gift card",
   },
 ];
 
@@ -70,9 +91,9 @@ export default function RewardsPage() {
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-2xl font-bold tracking-tight">Reward Shop</h2>
-          <p className="text-muted-foreground">Trade your hard-earned points for exclusive eco-goodies.</p>
+          <p className="text-muted-foreground">Trade your hard-earned points for exclusive eco-goodies and brand vouchers.</p>
         </div>
-        <div className="flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 border border-primary/20">
+        <div className="flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 border border-primary/20 shadow-sm">
           <Ticket className="h-5 w-5 text-primary" />
           <span className="font-bold text-primary">{userPoints} pts available</span>
         </div>
@@ -80,34 +101,45 @@ export default function RewardsPage() {
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {rewards.map((reward) => (
-          <Card key={reward.id} className="group overflow-hidden flex flex-col h-full border-none shadow-sm hover:shadow-md transition-shadow">
+          <Card key={reward.id} className="group overflow-hidden flex flex-col h-full border-none shadow-sm hover:shadow-md transition-all duration-300">
             <div className="relative h-48 w-full overflow-hidden bg-muted">
               <Image 
                 src={reward.image} 
                 alt={reward.title}
                 fill
-                className="object-cover transition-transform duration-500 group-hover:scale-110"
-                data-ai-hint="reward image"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                data-ai-hint={reward.hint || "reward image"}
               />
               <div className="absolute top-3 right-3">
-                <Badge className="bg-background/90 text-foreground hover:bg-background/90 backdrop-blur-sm">
+                <Badge className="bg-background/90 text-foreground hover:bg-background/90 backdrop-blur-sm border-none shadow-sm">
                   {reward.type}
                 </Badge>
               </div>
+              {reward.id <= 3 && (
+                <div className="absolute top-3 left-3">
+                  <Badge className="bg-primary text-white border-none shadow-sm">
+                    <Sparkles className="mr-1 h-3 w-3" /> Popular
+                  </Badge>
+                </div>
+              )}
             </div>
             <CardHeader className="flex-1">
-              <CardTitle className="text-lg">{reward.title}</CardTitle>
-              <CardDescription>{reward.description}</CardDescription>
+              <div className="flex items-center justify-between mb-1">
+                 <CardTitle className="text-lg">{reward.title}</CardTitle>
+                 {reward.id <= 3 ? <ShoppingCart className="h-4 w-4 text-muted-foreground" /> : <Gift className="h-4 w-4 text-muted-foreground" />}
+              </div>
+              <CardDescription className="line-clamp-2">{reward.description}</CardDescription>
             </CardHeader>
             <CardFooter className="pt-0 flex flex-col gap-4 items-stretch">
               <div className="flex items-center justify-between font-bold">
-                <span className="text-sm text-muted-foreground uppercase tracking-wider">Cost</span>
-                <span className="text-primary text-xl">{reward.cost} pts</span>
+                <span className="text-sm text-muted-foreground uppercase tracking-widest text-[10px]">Cost</span>
+                <span className="text-primary text-xl">{reward.cost.toLocaleString()} pts</span>
               </div>
               <Button 
                 onClick={() => handleRedeem(reward.title, reward.cost)}
                 className="w-full"
                 variant={userPoints >= reward.cost ? "default" : "outline"}
+                disabled={userPoints < reward.cost}
               >
                 {userPoints >= reward.cost ? (
                   <>
@@ -123,14 +155,15 @@ export default function RewardsPage() {
         ))}
       </div>
 
-      <div className="mt-12 rounded-xl bg-secondary/20 p-6 flex flex-col md:flex-row items-center gap-6 border border-secondary/30">
-        <div className="h-12 w-12 rounded-full bg-secondary flex items-center justify-center shrink-0">
-          <Info className="h-6 w-6 text-primary" />
+      <div className="mt-12 rounded-2xl bg-secondary/10 p-8 flex flex-col md:flex-row items-center gap-6 border border-secondary/20 shadow-sm">
+        <div className="h-16 w-16 rounded-2xl bg-primary/20 flex items-center justify-center shrink-0">
+          <Info className="h-8 w-8 text-primary" />
         </div>
-        <div>
-          <h3 className="text-lg font-bold">How redemption works</h3>
-          <p className="text-muted-foreground text-sm">
-            Digital rewards are sent immediately to your student email. Physical products can be collected from the sustainability office (Building C, Room 102) every Tuesday between 2-4 PM.
+        <div className="space-y-2">
+          <h3 className="text-xl font-bold">How redemption works</h3>
+          <p className="text-muted-foreground text-sm leading-relaxed">
+            <strong>Brand Vouchers (Zara, Zudio, H&M):</strong> Digital codes are sent instantly to your registered student email and stored in your profile vault. <br />
+            <strong>Physical Products:</strong> Collect from the <strong>EcoHub (Room 302)</strong> every Friday. Don't forget to bring your reusable bottle for a bonus points refill!
           </p>
         </div>
       </div>
