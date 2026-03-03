@@ -5,7 +5,7 @@ import { AppShell } from "@/components/layout/shell";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ShoppingBag, Ticket, Gift, Award, Info, Sparkles, ShoppingCart } from "lucide-react";
+import { ShoppingBag, Ticket, Gift, Award, Info, Sparkles, ShoppingCart, Utensils, Zap } from "lucide-react";
 import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -31,6 +31,33 @@ const rewards = [
   },
   {
     id: 3,
+    title: "Amazon Gift Card",
+    description: "₹500 Amazon Pay balance for anything you need on Amazon.in.",
+    cost: 6000,
+    type: "Digital Wallet",
+    image: "https://picsum.photos/seed/amazon/600/400",
+    hint: "online shopping",
+  },
+  {
+    id: 4,
+    title: "Swiggy Food Voucher",
+    description: "Hungry? Get ₹200 off on your next order from Swiggy.",
+    cost: 2500,
+    type: "Food & Dining",
+    image: "https://picsum.photos/seed/swiggy/600/400",
+    hint: "food delivery",
+  },
+  {
+    id: 5,
+    title: "Zomato Discount Code",
+    description: "Enjoy ₹200 discount on your favorite restaurants via Zomato.",
+    cost: 2500,
+    type: "Food & Dining",
+    image: "https://picsum.photos/seed/zomato/600/400",
+    hint: "restaurant food",
+  },
+  {
+    id: 6,
     title: "H&M Conscious Voucher",
     description: "₹300 discount code for H&M's eco-friendly Conscious Choice line.",
     cost: 3000,
@@ -39,7 +66,7 @@ const rewards = [
     hint: "eco clothing",
   },
   {
-    id: 4,
+    id: 7,
     title: "Stainless Water Bottle",
     description: "Double-walled insulation to keep your drinks cold all day. Ditch plastic!",
     cost: 2500,
@@ -48,7 +75,7 @@ const rewards = [
     hint: "water bottle",
   },
   {
-    id: 5,
+    id: 8,
     title: "Eco-Friendly Tote Bag",
     description: "Durable organic cotton tote with custom EcoQuest design.",
     cost: 1500,
@@ -57,8 +84,8 @@ const rewards = [
     hint: "tote bag",
   },
   {
-    id: 6,
-    title: "$10 Coffee Card",
+    id: 9,
+    title: "Campus Coffee Card",
     description: "Valid at campus coffee shops. Go reusable for extra points!",
     cost: 1000,
     type: "Gift Card",
@@ -115,10 +142,10 @@ export default function RewardsPage() {
                   {reward.type}
                 </Badge>
               </div>
-              {reward.id <= 3 && (
+              {reward.id <= 5 && (
                 <div className="absolute top-3 left-3">
                   <Badge className="bg-primary text-white border-none shadow-sm">
-                    <Sparkles className="mr-1 h-3 w-3" /> Popular
+                    <Sparkles className="mr-1 h-3 w-3" /> Trending
                   </Badge>
                 </div>
               )}
@@ -126,7 +153,11 @@ export default function RewardsPage() {
             <CardHeader className="flex-1">
               <div className="flex items-center justify-between mb-1">
                  <CardTitle className="text-lg">{reward.title}</CardTitle>
-                 {reward.id <= 3 ? <ShoppingCart className="h-4 w-4 text-muted-foreground" /> : <Gift className="h-4 w-4 text-muted-foreground" />}
+                 {reward.type === "Food & Dining" ? (
+                   <Utensils className="h-4 w-4 text-muted-foreground" />
+                 ) : (
+                   <ShoppingCart className="h-4 w-4 text-muted-foreground" />
+                 )}
               </div>
               <CardDescription className="line-clamp-2">{reward.description}</CardDescription>
             </CardHeader>
@@ -162,8 +193,8 @@ export default function RewardsPage() {
         <div className="space-y-2">
           <h3 className="text-xl font-bold">How redemption works</h3>
           <p className="text-muted-foreground text-sm leading-relaxed">
-            <strong>Brand Vouchers (Zara, Zudio, H&M):</strong> Digital codes are sent instantly to your registered student email and stored in your profile vault. <br />
-            <strong>Physical Products:</strong> Collect from the <strong>EcoHub (Room 302)</strong> every Friday. Don't forget to bring your reusable bottle for a bonus points refill!
+            <strong>Digital Vouchers (Amazon, Swiggy, Zomato, etc.):</strong> Codes are generated instantly and stored in your profile vault. You'll also receive an email confirmation. <br />
+            <strong>Physical Products:</strong> Items like the Stainless Bottle can be collected from the <strong>EcoHub (Room 302)</strong> every Friday between 2:00 PM and 4:00 PM.
           </p>
         </div>
       </div>
