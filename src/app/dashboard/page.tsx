@@ -18,15 +18,29 @@ import {
   Trash2,
   Sparkles,
   ArrowRight,
-  Globe
+  Globe,
+  Target
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import {
+  ChartConfig,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart";
+import { PolarAngleAxis, PolarGrid, Radar, RadarChart, ResponsiveContainer } from "recharts";
+
+const chartConfig = {
+  score: {
+    label: "Score",
+    color: "hsl(var(--primary))",
+  },
+} satisfies ChartConfig;
 
 export default function DashboardPage() {
-  const [level, setLevel] = React.useState(14);
-  const ecoScore = 1250;
+  const [level] = React.useState(14);
   const streak = 12;
   const co2Saved = 24.5;
 
@@ -37,6 +51,11 @@ export default function DashboardPage() {
     { label: "Energy", score: 70, icon: Zap, color: "text-yellow-500" },
     { label: "Water", score: 55, icon: Droplets, color: "text-cyan-500" },
   ];
+
+  const chartData = identityScores.map(item => ({
+    category: item.label,
+    score: item.score,
+  }));
 
   return (
     <AppShell>
@@ -88,38 +107,43 @@ export default function DashboardPage() {
       </div>
 
       <div className="mt-6 grid gap-6 md:grid-cols-3">
-        {/* Eco Identity Scores */}
+        {/* Eco Identity Profile with Radar Chart */}
         <Card className="md:col-span-2 border-none shadow-sm bg-white">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Sparkles className="h-5 w-5 text-primary" />
               Eco Identity Profile
             </CardTitle>
-            <CardDescription>Your long-term sustainability footprint across categories.</CardDescription>
+            <CardDescription>Visualizing your sustainability footprint.</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {identityScores.map((item) => (
-                <div key={item.label} className="space-y-2">
-                  <div className="flex items-center justify-between text-sm font-medium">
-                    <div className="flex items-center gap-2">
-                      <item.icon className={cn("h-4 w-4", item.color)} />
-                      <span>{item.label} Score</span>
-                    </div>
-                    <span>{item.score}%</span>
-                  </div>
-                  <Progress value={item.score} className="h-2" />
-                </div>
-              ))}
-            </div>
+          <CardContent className="h-[300px]">
+            <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[250px]">
+              <RadarChart data={chartData}>
+                <ChartTooltip
+                  cursor={false}
+                  content={<ChartTooltipContent />}
+                />
+                <PolarAngleAxis dataKey="category" />
+                <PolarGrid />
+                <Radar
+                  dataKey="score"
+                  fill="var(--color-score)"
+                  fillOpacity={0.6}
+                  dot={{
+                    r: 4,
+                    fillOpacity: 1,
+                  }}
+                />
+              </RadarChart>
+            </ChartContainer>
           </CardContent>
           <CardFooter className="border-t bg-muted/5 p-4 flex justify-between items-center">
-             <p className="text-xs text-muted-foreground italic">Target: 100% Green Lifestyle Student</p>
+             <p className="text-xs text-muted-foreground italic">Your lifestyle is 72% sustainable.</p>
              <Button variant="ghost" size="sm" className="text-primary gap-1">Improve Scores <ArrowRight className="h-3 w-3" /></Button>
           </CardFooter>
         </Card>
 
-        {/* Tree & Future Visualization */}
+        {/* Tree Avatar Visualization */}
         <Card className="flex flex-col border-none shadow-sm bg-secondary/5 overflow-hidden">
           <CardHeader className="text-center">
             <CardTitle className="text-lg flex items-center justify-center gap-2">
