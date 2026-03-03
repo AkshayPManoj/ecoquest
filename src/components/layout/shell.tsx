@@ -80,7 +80,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               ))}
             </SidebarMenu>
           </SidebarContent>
-          <SidebarFooter className="border-t p-4">
+          <SidebarFooter className="border-t p-4 flex flex-col gap-4">
             <SidebarMenu>
               <SidebarMenuItem>
                 <Link href="/profile" className="flex items-center gap-3 px-2 py-2 group-data-[collapsible=icon]:hidden hover:bg-sidebar-accent rounded-md transition-colors">
@@ -95,6 +95,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </Link>
               </SidebarMenuItem>
             </SidebarMenu>
+            <div className="px-2 text-[10px] text-muted-foreground group-data-[collapsible=icon]:hidden text-center opacity-70">
+              @ Akshay P M
+            </div>
           </SidebarFooter>
         </Sidebar>
         <SidebarInset className="flex flex-col">
