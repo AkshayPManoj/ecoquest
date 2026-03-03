@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -12,7 +11,11 @@ import {
   MessageSquare, 
   ShoppingBag,
   Award,
-  Settings
+  Flame,
+  User,
+  Ghost,
+  Sparkles,
+  Search
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
@@ -28,13 +31,18 @@ import {
   SidebarInset,
 } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 
 const navItems = [
+  { name: "Feed", href: "/feed", icon: Sparkles },
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { name: "Daily Challenges", href: "/challenges", icon: Zap },
+  { name: "Daily Missions", href: "/challenges", icon: Zap },
   { name: "Eco Advisor", href: "/advisor", icon: MessageSquare },
+  { name: "Eco Quiz", href: "/quiz", icon: Search },
   { name: "Leaderboard", href: "/leaderboard", icon: Trophy },
+  { name: "Confession Wall", href: "/confessions", icon: Ghost },
   { name: "Rewards Shop", href: "/rewards", icon: ShoppingBag },
+  { name: "My Profile", href: "/profile", icon: User },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -75,16 +83,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <SidebarFooter className="border-t p-4">
             <SidebarMenu>
               <SidebarMenuItem>
-                <div className="flex items-center gap-3 px-2 py-2 group-data-[collapsible=icon]:hidden">
+                <Link href="/profile" className="flex items-center gap-3 px-2 py-2 group-data-[collapsible=icon]:hidden hover:bg-sidebar-accent rounded-md transition-colors">
                   <Avatar>
                     <AvatarImage src="https://picsum.photos/seed/user/40/40" />
-                    <AvatarFallback>ST</AvatarFallback>
+                    <AvatarFallback>AS</AvatarFallback>
                   </Avatar>
                   <div className="flex flex-col">
                     <span className="text-sm font-medium">Alex Smith</span>
-                    <span className="text-xs text-muted-foreground">Eco Warrior</span>
+                    <span className="text-[10px] text-primary font-bold uppercase tracking-widest">Carbon Ninja</span>
                   </div>
-                </div>
+                </Link>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarFooter>
@@ -97,8 +105,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {navItems.find(n => n.href === pathname)?.name || "Welcome"}
               </h1>
             </div>
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2 rounded-full bg-secondary/50 px-3 py-1">
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1 rounded-full bg-orange-500/10 px-3 py-1 border border-orange-500/20">
+                <Flame className="h-4 w-4 text-orange-500 fill-orange-500" />
+                <span className="text-xs font-bold text-orange-600">12</span>
+              </div>
+              <div className="flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 border border-primary/20">
                 <Award className="h-4 w-4 text-primary" />
                 <span className="text-sm font-bold text-primary">1,250 Pts</span>
               </div>
