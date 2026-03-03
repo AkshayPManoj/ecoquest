@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -6,9 +5,6 @@ import { AppShell } from "@/components/layout/shell";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { 
-  Zap, 
-  Droplets, 
-  Trash2, 
   Leaf, 
   Award,
   TrendingUp,
@@ -20,13 +16,14 @@ import {
   XAxis, 
   YAxis, 
   CartesianGrid, 
-  Tooltip as ChartTooltip, 
-  ResponsiveContainer,
-  LineChart,
-  Line,
   Cell
 } from "recharts";
-import { ChartContainer, ChartTooltipContent } from "@/components/ui/chart";
+import { 
+  ChartContainer, 
+  ChartTooltip, 
+  ChartTooltipContent, 
+  type ChartConfig 
+} from "@/components/ui/chart";
 
 const weeklyImpactData = [
   { day: "Mon", points: 150 },
@@ -44,6 +41,23 @@ const categoryData = [
   { name: "Energy", value: 300, color: "hsl(var(--chart-3))" },
   { name: "Travel", value: 200, color: "hsl(var(--chart-4))" },
 ];
+
+const weeklyChartConfig = {
+  points: {
+    label: "Points",
+    color: "hsl(var(--primary))",
+  },
+} satisfies ChartConfig;
+
+const categoryChartConfig = {
+  value: {
+    label: "Impact",
+  },
+  Waste: { label: "Waste", color: "hsl(var(--chart-1))" },
+  Water: { label: "Water", color: "hsl(var(--chart-2))" },
+  Energy: { label: "Energy", color: "hsl(var(--chart-3))" },
+  Travel: { label: "Travel", color: "hsl(var(--chart-4))" },
+} satisfies ChartConfig;
 
 export default function DashboardPage() {
   return (
@@ -99,21 +113,19 @@ export default function DashboardPage() {
             <CardDescription>Your eco-activity visualized day by day.</CardDescription>
           </CardHeader>
           <CardContent className="flex-1 pb-0">
-            <div className="h-[300px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={weeklyImpactData}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="day" />
-                  <YAxis hide />
-                  <ChartTooltip content={<ChartTooltipContent />} />
-                  <Bar 
-                    dataKey="points" 
-                    fill="hsl(var(--primary))" 
-                    radius={[4, 4, 0, 0]} 
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
+            <ChartContainer config={weeklyChartConfig} className="h-[300px] w-full">
+              <BarChart data={weeklyImpactData}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                <XAxis dataKey="day" />
+                <YAxis hide />
+                <ChartTooltip content={<ChartTooltipContent />} />
+                <Bar 
+                  dataKey="points" 
+                  fill="var(--color-points)" 
+                  radius={[4, 4, 0, 0]} 
+                />
+              </BarChart>
+            </ChartContainer>
           </CardContent>
         </Card>
 
@@ -123,21 +135,19 @@ export default function DashboardPage() {
             <CardDescription>Where you contribute the most.</CardDescription>
           </CardHeader>
           <CardContent className="flex-1">
-             <div className="h-[300px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart layout="vertical" data={categoryData}>
-                  <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                  <XAxis type="number" hide />
-                  <YAxis type="category" dataKey="name" width={80} />
-                  <ChartTooltip content={<ChartTooltipContent />} />
-                  <Bar dataKey="value" radius={[0, 4, 4, 0]}>
-                    {categoryData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.color} />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
+             <ChartContainer config={categoryChartConfig} className="h-[300px] w-full">
+              <BarChart layout="vertical" data={categoryData}>
+                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
+                <XAxis type="number" hide />
+                <YAxis type="category" dataKey="name" width={80} />
+                <ChartTooltip content={<ChartTooltipContent />} />
+                <Bar dataKey="value" radius={[0, 4, 4, 0]}>
+                  {categoryData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={entry.color} />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ChartContainer>
           </CardContent>
         </Card>
       </div>
