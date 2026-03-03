@@ -14,7 +14,9 @@ import {
   Plus, 
   Video, 
   MessageSquare,
-  Sparkles
+  Sparkles,
+  Users,
+  Flame
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
@@ -23,31 +25,31 @@ const posts = [
   {
     id: 1,
     user: { name: "Emma Johnson", avatar: "https://picsum.photos/seed/user1/40/40", title: "Forest Guardian" },
-    content: "Just finished my first morning cycle to campus! 🚴‍♀️ Saving CO2 one pedal at a time. #EcoQuest #GreenTransport",
+    content: "Just finished my first morning cycle to campus! 🚴‍♀️ Saving CO2 one pedal at a time. #EcoQuest #CycleTribe",
     image: "https://picsum.photos/seed/cycle1/600/400",
     likes: 124,
     comments: 18,
     actionType: "Transport",
+    tribe: "Cycle Tribe",
   },
   {
     id: 2,
     user: { name: "Liam Wilson", avatar: "https://picsum.photos/seed/user2/40/40", title: "Carbon Ninja" },
     isReel: true,
-    content: "30-Second Zero Plastic Lunch Challenge! 🥗🍱 No single-use plastic in sight.",
+    content: "30-Second Zero Plastic Lunch Challenge! 🥗🍱 No single-use plastic in sight. Join our tribe!",
     image: "https://picsum.photos/seed/reel1/400/700",
     likes: 432,
     comments: 45,
     actionType: "Waste",
+    tribe: "Zero Plastic Tribe",
   },
-  {
-    id: 3,
-    user: { name: "Sophia Chen", avatar: "https://picsum.photos/seed/user3/40/40", title: "Nature Lover" },
-    content: "New plant alert! 🪴 Meet my little succulent buddy. Helping improve indoor air quality at the library.",
-    image: "https://picsum.photos/seed/plant1/600/400",
-    likes: 89,
-    comments: 7,
-    actionType: "Nature",
-  }
+];
+
+const tribes = [
+  { name: "Cycle Tribe", count: "1.2k", color: "bg-blue-500" },
+  { name: "Zero Plastic", count: "850", color: "bg-primary" },
+  { name: "Vegan Squad", count: "420", color: "bg-orange-500" },
+  { name: "Nature Lovers", count: "2.1k", color: "bg-secondary" },
 ];
 
 export default function FeedPage() {
@@ -73,7 +75,28 @@ export default function FeedPage() {
           </CardFooter>
         </Card>
 
-        {/* Reels Preview Horizontal Scroll */}
+        {/* Tribes Section */}
+        <div className="space-y-3">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+            <Users className="h-4 w-4 text-primary" />
+            Discover Your Eco Tribe
+          </h3>
+          <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+             {tribes.map((tribe) => (
+               <div key={tribe.name} className="flex-shrink-0 flex flex-col items-center gap-2 cursor-pointer group">
+                  <div className={cn("h-16 w-16 rounded-full flex items-center justify-center text-white font-bold group-hover:ring-4 group-hover:ring-primary/20 transition-all", tribe.color)}>
+                     {tribe.name[0]}
+                  </div>
+                  <div className="text-center">
+                    <p className="text-[10px] font-bold truncate w-16">{tribe.name}</p>
+                    <p className="text-[8px] text-muted-foreground">{tribe.count} members</p>
+                  </div>
+               </div>
+             ))}
+          </div>
+        </div>
+
+        {/* Trending Eco-Reels */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
@@ -99,7 +122,7 @@ export default function FeedPage() {
         {/* Feed Posts */}
         <div className="space-y-6">
           {posts.map((post) => (
-            <Card key={post.id} className="overflow-hidden border-none shadow-md">
+            <Card key={post.id} className="overflow-hidden border-none shadow-md bg-white">
               <CardHeader className="p-4 flex flex-row items-center gap-3">
                 <Avatar>
                   <AvatarImage src={post.user.avatar} />
@@ -112,8 +135,9 @@ export default function FeedPage() {
                   </div>
                   <span className="text-xs text-muted-foreground">2h ago</span>
                 </div>
-                <div className="ml-auto">
-                   <Badge variant="secondary" className="bg-primary/10 text-primary border-none">{post.actionType}</Badge>
+                <div className="ml-auto flex flex-col items-end gap-1">
+                   <Badge variant="secondary" className="bg-primary/10 text-primary border-none text-[10px]">{post.actionType}</Badge>
+                   {post.tribe && <span className="text-[8px] font-bold text-muted-foreground"># {post.tribe}</span>}
                 </div>
               </CardHeader>
               <CardContent className="p-0">
@@ -141,10 +165,14 @@ export default function FeedPage() {
                     <Share2 className="h-4 w-4" /> Share
                   </Button>
                 </div>
-                <div className="px-4 pb-2 w-full">
+                <div className="px-4 pb-2 w-full flex justify-between items-center">
                    <div className="flex gap-1 text-[10px] text-muted-foreground">
                       <Leaf className="h-3 w-3 text-primary" />
                       <span>Verified by AI Eco-Validator</span>
+                   </div>
+                   <div className="flex gap-1 text-[10px] text-orange-600 font-bold">
+                      <Flame className="h-3 w-3" />
+                      <span>{Math.floor(Math.random() * 50) + 5} Streak</span>
                    </div>
                 </div>
               </CardFooter>

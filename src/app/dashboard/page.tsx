@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { AppShell } from "@/components/layout/shell";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { 
   Leaf, 
@@ -10,58 +10,19 @@ import {
   TrendingUp,
   Calendar,
   TreePine,
-  Wind
+  Wind,
+  Zap,
+  Droplets,
+  Bike,
+  Utensils,
+  Trash2,
+  Sparkles,
+  ArrowRight,
+  Globe
 } from "lucide-react";
-import { 
-  BarChart, 
-  Bar, 
-  XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Cell
-} from "recharts";
-import { 
-  ChartContainer, 
-  ChartTooltip, 
-  ChartTooltipContent, 
-  type ChartConfig 
-} from "@/components/ui/chart";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-
-const weeklyImpactData = [
-  { day: "Mon", points: 150 },
-  { day: "Tue", points: 230 },
-  { day: "Wed", points: 180 },
-  { day: "Thu", points: 300 },
-  { day: "Fri", points: 210 },
-  { day: "Sat", points: 450 },
-  { day: "Sun", points: 320 },
-];
-
-const categoryData = [
-  { name: "Waste", value: 400, color: "hsl(var(--chart-1))" },
-  { name: "Water", value: 300, color: "hsl(var(--chart-2))" },
-  { name: "Energy", value: 300, color: "hsl(var(--chart-3))" },
-  { name: "Travel", value: 200, color: "hsl(var(--chart-4))" },
-];
-
-const weeklyChartConfig = {
-  points: {
-    label: "Points",
-    color: "hsl(var(--primary))",
-  },
-} satisfies ChartConfig;
-
-const categoryChartConfig = {
-  value: {
-    label: "Impact",
-  },
-  Waste: { label: "Waste", color: "hsl(var(--chart-1))" },
-  Water: { label: "Water", color: "hsl(var(--chart-2))" },
-  Energy: { label: "Energy", color: "hsl(var(--chart-3))" },
-  Travel: { label: "Travel", color: "hsl(var(--chart-4))" },
-} satisfies ChartConfig;
+import { Button } from "@/components/ui/button";
 
 export default function DashboardPage() {
   const [level, setLevel] = React.useState(14);
@@ -69,10 +30,18 @@ export default function DashboardPage() {
   const streak = 12;
   const co2Saved = 24.5;
 
+  const identityScores = [
+    { label: "Transport", score: 85, icon: Bike, color: "text-blue-500" },
+    { label: "Food", score: 60, icon: Utensils, color: "text-orange-500" },
+    { label: "Plastic", score: 90, icon: Trash2, color: "text-primary" },
+    { label: "Energy", score: 70, icon: Zap, color: "text-yellow-500" },
+    { label: "Water", score: 55, icon: Droplets, color: "text-cyan-500" },
+  ];
+
   return (
     <AppShell>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        <Card className="overflow-hidden border-none shadow-sm bg-white">
+        <Card className="border-none shadow-sm bg-white">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Eco Behavior Streak</CardTitle>
             <Calendar className="h-4 w-4 text-primary" />
@@ -82,17 +51,17 @@ export default function DashboardPage() {
             <p className="text-xs text-muted-foreground">Habit psychology at work!</p>
           </CardContent>
         </Card>
-        <Card className="overflow-hidden border-none shadow-sm bg-white">
+        <Card className="border-none shadow-sm bg-white">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Carbon Impact</CardTitle>
             <Wind className="h-4 w-4 text-blue-500" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{co2Saved} kg CO₂</div>
-            <p className="text-xs text-muted-foreground">Measurable sustainability.</p>
+            <p className="text-xs text-muted-foreground">Equivalent to 1.3 trees 🌳</p>
           </CardContent>
         </Card>
-        <Card className="overflow-hidden border-none shadow-sm bg-white">
+        <Card className="border-none shadow-sm bg-white">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Eco Level</CardTitle>
             <TrendingUp className="h-4 w-4 text-primary" />
@@ -103,7 +72,7 @@ export default function DashboardPage() {
             <p className="mt-2 text-xs text-muted-foreground">350 pts to Level 15</p>
           </CardContent>
         </Card>
-        <Card className="overflow-hidden border-none shadow-sm bg-white">
+        <Card className="border-none shadow-sm bg-white">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Achievements</CardTitle>
             <Award className="h-4 w-4 text-primary" />
@@ -119,37 +88,47 @@ export default function DashboardPage() {
       </div>
 
       <div className="mt-6 grid gap-6 md:grid-cols-3">
-        <Card className="md:col-span-2 flex flex-col border-none shadow-sm bg-white">
+        {/* Eco Identity Scores */}
+        <Card className="md:col-span-2 border-none shadow-sm bg-white">
           <CardHeader>
-            <CardTitle>EcoScore Performance</CardTitle>
-            <CardDescription>AI-verified sustainability impact trends.</CardDescription>
+            <CardTitle className="flex items-center gap-2">
+              <Sparkles className="h-5 w-5 text-primary" />
+              Eco Identity Profile
+            </CardTitle>
+            <CardDescription>Your long-term sustainability footprint across categories.</CardDescription>
           </CardHeader>
-          <CardContent className="flex-1 pb-0">
-            <ChartContainer config={weeklyChartConfig} className="h-[250px] w-full">
-              <BarChart data={weeklyImpactData}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="day" />
-                <YAxis hide />
-                <ChartTooltip content={<ChartTooltipContent />} />
-                <Bar 
-                  dataKey="points" 
-                  fill="var(--color-points)" 
-                  radius={[4, 4, 0, 0]} 
-                />
-              </BarChart>
-            </ChartContainer>
+          <CardContent className="space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {identityScores.map((item) => (
+                <div key={item.label} className="space-y-2">
+                  <div className="flex items-center justify-between text-sm font-medium">
+                    <div className="flex items-center gap-2">
+                      <item.icon className={cn("h-4 w-4", item.color)} />
+                      <span>{item.label} Score</span>
+                    </div>
+                    <span>{item.score}%</span>
+                  </div>
+                  <Progress value={item.score} className="h-2" />
+                </div>
+              ))}
+            </div>
           </CardContent>
+          <CardFooter className="border-t bg-muted/5 p-4 flex justify-between items-center">
+             <p className="text-xs text-muted-foreground italic">Target: 100% Green Lifestyle Student</p>
+             <Button variant="ghost" size="sm" className="text-primary gap-1">Improve Scores <ArrowRight className="h-3 w-3" /></Button>
+          </CardFooter>
         </Card>
 
+        {/* Tree & Future Visualization */}
         <Card className="flex flex-col border-none shadow-sm bg-secondary/5 overflow-hidden">
           <CardHeader className="text-center">
             <CardTitle className="text-lg flex items-center justify-center gap-2">
               <TreePine className="h-5 w-5 text-primary" />
-              Virtual Tree Avatar
+              Tree Avatar
             </CardTitle>
-            <CardDescription>Your tree grows as you save the planet.</CardDescription>
+            <CardDescription>Grows with your EcoScore</CardDescription>
           </CardHeader>
-          <CardContent className="flex-1 flex flex-col items-center justify-center relative">
+          <CardContent className="flex-1 flex flex-col items-center justify-center relative min-h-[250px]">
             <div className="relative w-48 h-48 flex items-center justify-center">
                <div className={cn(
                  "absolute bottom-0 w-32 bg-primary rounded-t-full transition-all duration-1000",
@@ -161,51 +140,56 @@ export default function DashboardPage() {
                )} />
             </div>
             <div className="mt-4 text-center">
-               <p className="font-bold text-primary">Oak Tree Status: Healthy</p>
-               <p className="text-xs text-muted-foreground mt-1">Growth: 65%</p>
+               <p className="font-bold text-primary">Status: Healthy Oak</p>
+               <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+                  <Globe className="h-3 w-3" />
+                  <span>Future Prediction: <strong>Green City</strong></span>
+               </div>
             </div>
           </CardContent>
         </Card>
       </div>
 
       <div className="mt-6 grid gap-6 md:grid-cols-2">
-         <Card className="flex flex-col border-none shadow-sm bg-white">
-          <CardHeader>
-            <CardTitle>Behavior Analysis</CardTitle>
-            <CardDescription>AI identified impact areas.</CardDescription>
-          </CardHeader>
-          <CardContent className="flex-1">
-             <ChartContainer config={categoryChartConfig} className="h-[200px] w-full">
-              <BarChart layout="vertical" data={categoryData}>
-                <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-                <XAxis type="number" hide />
-                <YAxis type="category" dataKey="name" width={80} />
-                <ChartTooltip content={<ChartTooltipContent />} />
-                <Bar dataKey="value" radius={[0, 4, 4, 0]}>
-                  {categoryData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ChartContainer>
-          </CardContent>
-        </Card>
-        
         <Card className="border-none shadow-sm bg-primary/10 border-primary/20">
           <CardHeader>
-            <CardTitle className="text-lg">AI Predicted Tip</CardTitle>
+            <CardTitle className="text-lg flex items-center gap-2">
+              <Leaf className="h-5 w-5 text-primary" />
+              AI Roadmap Nudge
+            </CardTitle>
           </CardHeader>
           <CardContent>
              <div className="flex gap-4 items-start">
                 <div className="h-10 w-10 rounded-full bg-primary flex items-center justify-center shrink-0">
-                   <Leaf className="h-6 w-6 text-white" />
+                   <Zap className="h-6 w-6 text-white" />
                 </div>
                 <div>
                    <p className="font-medium text-foreground italic">
-                     "You've been walking a lot! Switching to a reusable coffee cup this week could earn you an extra 200 bonus points and save another 2kg of CO₂."
+                     "You're in Week 2 of your Green Roadmap! Carrying your bottle today will complete your streak and unlock the 'Plastic Slayer' badge."
                    </p>
-                   <p className="text-xs text-muted-foreground mt-4">Based on your recent transport patterns.</p>
+                   <Button variant="link" className="p-0 h-auto mt-2 text-primary text-xs">View My Roadmap</Button>
                 </div>
+             </div>
+          </CardContent>
+        </Card>
+
+        <Card className="border-none shadow-sm bg-white">
+          <CardHeader>
+            <CardTitle className="text-lg">Real-World Impact</CardTitle>
+            <CardDescription>Connecting digital points to physical change.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+             <div className="flex items-center justify-between p-3 rounded-lg bg-muted/30">
+                <span className="text-sm font-medium">Real Trees Planted</span>
+                <Badge variant="secondary" className="font-bold">2 Trees</Badge>
+             </div>
+             <div className="flex items-center justify-between p-3 rounded-lg bg-muted/30">
+                <span className="text-sm font-medium">Plastic Bottles Avoided</span>
+                <Badge variant="secondary" className="font-bold">142</Badge>
+             </div>
+             <div className="text-center pt-2">
+                <p className="text-[10px] text-muted-foreground uppercase tracking-widest">Next real tree at 1500 pts</p>
+                <Progress value={83} className="h-1 mt-1" />
              </div>
           </CardContent>
         </Card>
