@@ -25,6 +25,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 const badges = [
   { id: 1, name: "Plastic Slayer", icon: ShieldCheck, color: "text-blue-500", rarity: "Legendary" },
